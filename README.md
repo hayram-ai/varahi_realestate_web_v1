@@ -1,2 +1,0 @@
-# varahi_realestate_web_v1
-varahi_realestate_web_v1
