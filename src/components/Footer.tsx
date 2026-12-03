@@ -10,7 +10,7 @@ export default function Footer() {
           <Link to="/" className="inline-flex items-center rounded-lg bg-white px-2">
             <span className="flex h-12 items-center">
               <img
-                src="/varahi-logo.png"
+                src={`${import.meta.env.BASE_URL}varahi-logo.png`}
                 alt="Varahi Housing & Properties"
                 className="h-12 w-auto object-contain"
               />

@@ -134,7 +134,7 @@ function SiteLoader() {
 
       <div className="relative z-10 flex w-full max-w-md flex-col items-center px-6">
         <img
-          src="/varahi-logo.png"
+          src={`${import.meta.env.BASE_URL}varahi-logo.png`}
           alt=""
           className="loader-logo mb-5 h-16 w-auto object-contain"
         />

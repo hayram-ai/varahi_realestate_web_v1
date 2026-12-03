@@ -23,13 +23,19 @@ export default function Contact() {
     project: selectedProject?.name ?? initialForm.project,
   }));
   const [status, setStatus] = useState<Status>('idle');
-
+  const [errorMessage, setErrorMessage] = useState('');
   const set = (key: keyof typeof initialForm, value: string) =>
     setForm((f) => ({ ...f, [key]: value }));
-
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setStatus('sending');
+    setErrorMessage('');
+    if (!supabase) {
+      setErrorMessage('Online enquiries are not configured yet. Please call us directly.');
+      setStatus('error');
+      return;
+    }
+
     const { error } = await supabase.from('enquiries').insert({
       name: form.name.trim(),
       phone: form.phone.trim(),
@@ -229,8 +235,8 @@ export default function Contact() {
 
               {status === 'error' && (
                 <p className="rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
-                  Something went wrong sending your enquiry. Please try again or
-                  call us directly.
+                  {errorMessage ||
+                    'Something went wrong sending your enquiry. Please try again or call us directly.'}
                 </p>
               )}
 

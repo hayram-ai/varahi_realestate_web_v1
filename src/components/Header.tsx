@@ -16,7 +16,7 @@ export default function Header() {
         <Link to="/" className="flex items-center" onClick={() => setOpen(false)}>
           <span className="flex h-12 items-center">
             <img
-              src="/varahi-logo.png"
+              src={`${import.meta.env.BASE_URL}varahi-logo.png`}
               alt="Varahi Housing & Properties"
               className="h-12 w-auto object-contain"
             />
